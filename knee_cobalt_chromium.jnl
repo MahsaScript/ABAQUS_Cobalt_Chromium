@@ -1,0 +1,610 @@
+# -*- coding: mbcs -*-
+from abaqus import *
+upgradeMdb('C:/Users/mofid/Documents/Knee/Right_Knee_Healthy-2021-HF3.cae', 
+    'C:/Users/mofid/Documents/Knee/Right_Knee_Healthy.cae')
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Right_Healthy_knee'].rootAssembly.unlock()
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Right_Healthy_knee'].Part(name='PART-1-failed', objectToCopy=
+    mdb.models['Right_Healthy_knee'].parts['PART-1'])
+mdb.models['Right_Healthy_knee'].parts['PART-1-failed'].Unlock(reportWarnings=
+    False)
+del mdb.models['Right_Healthy_knee'].parts['PART-1']
+mdb.models['Right_Healthy_knee'].parts.changeKey(fromName='PART-1-failed', 
+    toName='PART-1')
+mdb.models['Right_Healthy_knee'].rootAssembly.regenerate()
+mdb.models['Right_Healthy_knee'].Material(name='cobalt_chromium')
+mdb.models['Right_Healthy_knee'].materials['cobalt_chromium'].Density(table=((
+    8.4, ), ))
+mdb.models['Right_Healthy_knee'].materials['cobalt_chromium'].Elastic(table=((
+    230000000000.0, 0.29), ))
+mdb.models['Right_Healthy_knee'].materials['cobalt_chromium'].MaxpeDamageInitiation(
+    table=((0.01, ), ))
+mdb.models['Right_Healthy_knee'].HomogeneousSolidSection(material=
+    'cobalt_chromium', name='Section-1', thickness=None)
+mdb.models['Right_Healthy_knee'].HomogeneousSolidSection(material=
+    'cobalt_chromium', name='Section-2', thickness=None)
+mdb.models['Right_Healthy_knee'].PEGSection(material='cobalt_chromium', name=
+    'Section-3', thickness=1.0, wedgeAngle1=0.0, wedgeAngle2=0.0)
+mdb.models['Right_Healthy_knee'].CompositeSolidSection(layup=(SectionLayer(
+    thickness=0.9, orientAngle=10.0, numIntPts=1, material='cobalt_chromium', 
+    plyName='a'), SectionLayer(thickness=0.9, orientAngle=20.0, numIntPts=1, 
+    material='cobalt_chromium', plyName='b')), layupName='', name='Section-4', 
+    symmetric=False)
+mdb.models['Right_Healthy_knee'].parts['PART-1'].Set(elements=
+    mdb.models['Right_Healthy_knee'].parts['PART-1'].elements.getSequenceFromMask(
+    mask=('[#ffffffff:234 #3 ]', ), ), name='Set-2')
+mdb.models['Right_Healthy_knee'].parts['PART-1'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Right_Healthy_knee'].parts['PART-1'].sets['Set-2'], 
+    sectionName='Section-4', thicknessAssignment=FROM_SECTION)
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Right_Healthy_knee'].rootAssembly.regenerate()
+mdb.models['Right_Healthy_knee'].StaticStep(name='Step-1', previous='Initial')
+mdb.models['Right_Healthy_knee'].rootAssembly.Set(name='Set-1', nodes=
+    mdb.models['Right_Healthy_knee'].rootAssembly.instances['PART-1-1'].nodes.getSequenceFromMask(
+    mask=('[#0:23 #7ee20000 #fffffff8 #ffffffff #fffffff ]', ), ))
+mdb.models['Right_Healthy_knee'].ConcentratedForce(cf2=-300.0, createStepName=
+    'Step-1', distributionType=UNIFORM, field='', localCsys=None, name='Load-1'
+    , region=mdb.models['Right_Healthy_knee'].rootAssembly.sets['Set-1'])
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Right_Healthy_knee', modelPrint=
+    OFF, multiprocessingMode=DEFAULT, name='Job-1', nodalOutputPrecision=SINGLE
+    , numCpus=1, numGPUs=0, numThreadsPerMpiProcess=1, queue=None, 
+    resultsFormat=ODB, scratch='', type=ANALYSIS, userSubroutine='', waitHours=
+    0, waitMinutes=0)
+mdb.jobs['Job-1'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-1']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'DESKTOP-QCIN5NE', 'handle': 0, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'THE *DAMAGE EVOLUTION OPTION HAS TO BE SPECIFIED IF THE *DAMAGE INITIATION IS USED', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'AN ORIENTATION ANGLE CAN ONLY BE SPECIFIED RELATIVE TO A SECTION ORIENTATION.  ENTER THE SECTION ORIENTATION NAME ON THE ORIENTATION PARAMETER.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'AN ORIENTATION ANGLE CAN ONLY BE SPECIFIED RELATIVE TO A SECTION ORIENTATION.  ENTER THE SECTION ORIENTATION NAME ON THE ORIENTATION PARAMETER.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'Normal cannot be computed in 57 elements. The nodal coordinates may be incorrect or the element aspect ratio may exceed 1000 to 1. The elements have been identified in element set ErrElemNormal.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': '7490 elements have missing property definitions. The elements have been identified in element set ErrElemMissingSection.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': '7490 elements have incorrect property definitions. The elements have been identified in element set WarnElemIncorrectProperty.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\DirectoryName\\Job-1.odb', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ABORTED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase failed due to errors', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.models['Right_Healthy_knee'].GasketSection(material='cobalt_chromium', 
+    name='Section-5')
+mdb.models['Right_Healthy_knee'].parts['PART-1'].Set(elements=
+    mdb.models['Right_Healthy_knee'].parts['PART-1'].elements.getSequenceFromMask(
+    mask=('[#ffffffff:234 #3 ]', ), ), name='Set-3')
+mdb.models['Right_Healthy_knee'].parts['PART-1'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Right_Healthy_knee'].parts['PART-1'].sets['Set-3'], 
+    sectionName='Section-5', thicknessAssignment=FROM_SECTION)
+del mdb.models['Right_Healthy_knee'].parts['PART-1'].sectionAssignments[0]
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Right_Healthy_knee'].rootAssembly.regenerate()
+mdb.jobs['Job-1'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-1']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'DESKTOP-QCIN5NE', 'handle': 0, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'THE *DAMAGE EVOLUTION OPTION HAS TO BE SPECIFIED IF THE *DAMAGE INITIATION IS USED', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'Normal cannot be computed in 57 elements. The nodal coordinates may be incorrect or the element aspect ratio may exceed 1000 to 1. The elements have been identified in element set ErrElemNormal.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': '7490 elements have missing property definitions. The elements have been identified in element set ErrElemMissingSection.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': '7490 elements have incorrect property definitions. The elements have been identified in element set WarnElemIncorrectProperty.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\DirectoryName\\Job-1.odb', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ABORTED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase failed due to errors', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.models['Right_Healthy_knee'].materials['cobalt_chromium'].maxpeDamageInitiation.DamageEvolution(
+    table=((0.01, ), ), type=DISPLACEMENT)
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.jobs['Job-1'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-1']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'DESKTOP-QCIN5NE', 'handle': 0, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'Normal cannot be computed in 57 elements. The nodal coordinates may be incorrect or the element aspect ratio may exceed 1000 to 1. The elements have been identified in element set ErrElemNormal.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': '7490 elements have missing property definitions. The elements have been identified in element set ErrElemMissingSection.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': '7490 elements have incorrect property definitions. The elements have been identified in element set WarnElemIncorrectProperty.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\DirectoryName\\Job-1.odb', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ABORTED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase failed due to errors', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.models['Right_Healthy_knee'].PartFromInputFile(inputFileName=
+    'C:/Users/mofid/Documents/Knee/Right_Healthy_knee.inp')
+mdb.openSolidworks(fileName='C:/Users/mofid/Documents/Knee/Knee.SLDPRT', 
+    topology=SOLID)
+#* The file cannot be read. It may be corrupt or not a valid 
+#* SolidWorks file.
+mdb.openSolidworks(fileName='C:/Users/mofid/Documents/Knee/Knee.SLDPRT', 
+    topology=SOLID)
+#* The file cannot be read. It may be corrupt or not a valid 
+#* SolidWorks file.
+mdb.openSolidworks(fileName=
+    'C:/Users/mofid/Documents/Knee/ACL - knee/Knee.SLDPRT', topology=SOLID)
+#* The file cannot be read. It may be corrupt or not a valid 
+#* SolidWorks file.
+mdb.openStep('C:/Users/mofid/Documents/Knee/Right_Healthy_knee.STEP', 
+    scaleFromFile=OFF)
+#* The file cannot be read. It may be corrupt or not a valid 
+#* STEP file.
+mdb.jobs['Job-1'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-1']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'DESKTOP-QCIN5NE', 'handle': 0, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'Normal cannot be computed in 57 elements. The nodal coordinates may be incorrect or the element aspect ratio may exceed 1000 to 1. The elements have been identified in element set ErrElemNormal.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': '7490 elements have missing property definitions. The elements have been identified in element set ErrElemMissingSection.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': '7490 elements have incorrect property definitions. The elements have been identified in element set WarnElemIncorrectProperty.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\DirectoryName\\Job-1.odb', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ABORTED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase failed due to errors', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.models['Right_Healthy_knee'].HomogeneousSolidSection(material=
+    'cobalt_chromium', name='Section-6', thickness=1.0)
+mdb.openSolidworks(fileName='C:/Users/mofid/Documents/Knee/Knee.SLDPRT', 
+    topology=SOLID)
+#* The file cannot be read. It may be corrupt or not a valid 
+#* SolidWorks file.
+mdb.openSolidworks(fileName='C:/Users/mofid/Documents/Knee/Knee.SLDPRT', 
+    topology=SOLID)
+#* The file cannot be read. It may be corrupt or not a valid 
+#* SolidWorks file.
+mdb.openStep('C:/Users/mofid/Documents/Knee/New Knee/Knee_1.STEP', 
+    scaleFromFile=OFF)
+mdb.models['Right_Healthy_knee'].PartFromGeometryFile(combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Knee_1-1', type=
+    DEFORMABLE_BODY)
+mdb.models['Right_Healthy_knee'].PartFromGeometryFile(bodyNum=2, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Knee_1-2', type=
+    DEFORMABLE_BODY)
+mdb.models['Right_Healthy_knee'].PartFromGeometryFile(bodyNum=3, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Knee_1-3', type=
+    DEFORMABLE_BODY)
+del mdb.models['Right_Healthy_knee'].rootAssembly.features['PART-1-1']
+mdb.models['Right_Healthy_knee'].rootAssembly.Instance(dependent=ON, name=
+    'Knee_1-1-1', part=mdb.models['Right_Healthy_knee'].parts['Knee_1-1'])
+mdb.models['Right_Healthy_knee'].rootAssembly.Instance(dependent=ON, name=
+    'Knee_1-2-1', part=mdb.models['Right_Healthy_knee'].parts['Knee_1-2'])
+mdb.models['Right_Healthy_knee'].rootAssembly.Instance(dependent=ON, name=
+    'Knee_1-3-1', part=mdb.models['Right_Healthy_knee'].parts['Knee_1-3'])
+mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].Set(cells=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), name='Set-1')
+mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].SectionAssignment(offset=0.0
+    , offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].sets['Set-1'], 
+    sectionName='Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].Set(cells=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), name='Set-1')
+mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].SectionAssignment(offset=0.0
+    , offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].sets['Set-1'], 
+    sectionName='Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].Set(cells=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), name='Set-1')
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].SectionAssignment(offset=0.0
+    , offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].sets['Set-1'], 
+    sectionName='Section-1', thicknessAssignment=FROM_SECTION)
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Right_Healthy_knee'].rootAssembly.regenerate()
+mdb.models['Right_Healthy_knee'].rootAssembly.regenerate()
+del mdb.models['Right_Healthy_knee'].loads['Load-1']
+mdb.models['Right_Healthy_knee'].rootAssembly.Set(name='Set-2', vertices=
+    mdb.models['Right_Healthy_knee'].rootAssembly.instances['Knee_1-1-1'].vertices.getSequenceFromMask(
+    ('[#0:20 #14 #3e00000 #8000 #3c0000 #80 #79a8', 
+    ' #800002 #ff5c0 #e00004c0 #7fff400 #3fe0000 #a0010000 #3fff', 
+    ' #7fc0 #fff00030 #ffc00007 #f #7ffc0 #3ffc #7ffe000', 
+    ' #7f80 #c00fff80 #1f #781ff #1e3f000 #17 ]'), ))
+mdb.models['Right_Healthy_knee'].ConcentratedForce(cf2=2000.0, createStepName=
+    'Step-1', distributionType=UNIFORM, field='', localCsys=None, name='Load-1'
+    , region=mdb.models['Right_Healthy_knee'].rootAssembly.sets['Set-2'])
+mdb.models['Right_Healthy_knee'].rootAssembly.Set(cells=
+    mdb.models['Right_Healthy_knee'].rootAssembly.instances['Knee_1-2-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), edges=
+    mdb.models['Right_Healthy_knee'].rootAssembly.instances['Knee_1-2-1'].edges.getSequenceFromMask(
+    (
+    '[#ffffffff:2 #7fffffff #ffffffff #ffffffa3 #fb83ffff #ffffffff #c003ffff', 
+    ' #fffffff9 #1ffffff #7ffff8e0 #15dbffdf #fffde200 #7fe77 #ff186000', 
+    ' #fe0b7 #fc1e0000 #fc011ef #0 #7e3df #18 #5c317800', 
+    ' #0 #80000000 #3c223f #0:2 #7c038 #0 #60000000', 
+    ' #7e00 #0 #8000000 #380 #0:2 #800 ]'), ), faces=
+    mdb.models['Right_Healthy_knee'].rootAssembly.instances['Knee_1-2-1'].faces.getSequenceFromMask(
+    ('[#ffffffff:2 #fffffe7f #fffffe1f #fffffb07 #fdffec1f #f7fa402 #c2ff300', 
+    ' #20bbe300 #f2f0000 #5e000000 #19 #71e00 #e0400000 #0', 
+    ' #c08 #400000 #0 #2000 ]'), ), name='Set-3', vertices=
+    mdb.models['Right_Healthy_knee'].rootAssembly.instances['Knee_1-2-1'].vertices.getSequenceFromMask(
+    ('[#ffffffff #c7ffffff #fffc7fff #fffec7ff #fe403fff #203fffff #7b3fb', 
+    ' #1f1ff6 #1e07c90 #f01be000 #c900000 #44000020 #2 #61c0', 
+    ' #82000000 #1 #7080 #10000000 ]'), ))
+mdb.models['Right_Healthy_knee'].EncastreBC(createStepName='Step-1', localCsys=
+    None, name='BC-1', region=
+    mdb.models['Right_Healthy_knee'].rootAssembly.sets['Set-3'])
+mdb.models['Right_Healthy_knee'].boundaryConditions['BC-1'].move('Step-1', 
+    'Initial')
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].seedPart(deviationFactor=0.1
+    , minSizeFactor=0.1, size=0.8)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].setMeshControls(elemShape=
+    TET, regions=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), technique=FREE)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].setElementType(elemTypes=(
+    ElemType(elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].seedPart(deviationFactor=0.1
+    , minSizeFactor=0.1, size=2.0)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].generateMesh()
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].generateMesh(
+    boundaryPreview=ON, regions=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ))
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].seedPart(deviationFactor=0.1
+    , minSizeFactor=0.1, size=0.8)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].setMeshControls(elemShape=
+    WEDGE, regions=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), technique=SYSTEM_ASSIGN)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].setElementType(elemTypes=(
+    ElemType(elemCode=C3D8R, elemLibrary=STANDARD), ElemType(elemCode=C3D6, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D4, elemLibrary=STANDARD)), 
+    regions=(
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].setMeshControls(elemShape=
+    TET, regions=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), technique=FREE)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].setElementType(elemTypes=(
+    ElemType(elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Right_Healthy_knee'].parts['Knee_1-1'].generateMesh()
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].setMeshControls(elemShape=
+    TET, regions=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), technique=FREE)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].setElementType(elemTypes=(
+    ElemType(elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].seedPart(deviationFactor=0.1
+    , minSizeFactor=0.1, size=0.59)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-2'].generateMesh()
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].setMeshControls(elemShape=
+    TET, regions=
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), technique=FREE)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].setElementType(elemTypes=(
+    ElemType(elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(
+    mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].seedPart(deviationFactor=0.1
+    , minSizeFactor=0.1, size=0.47)
+mdb.models['Right_Healthy_knee'].parts['Knee_1-3'].generateMesh()
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Right_Healthy_knee'].rootAssembly.regenerate()
+mdb.jobs['Job-1'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-1']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'DESKTOP-QCIN5NE', 'handle': 0, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'Process terminated by external request (SIGTERM or SIGINT received).', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(INTERRUPTED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis interrupted by external signal', 'jobName': 'Job-1'})
+mdb.models['Right_Healthy_knee'].loads['Load-1'].setValues(cf2=20000000.0, 
+    distributionType=UNIFORM, field='')
+mdb.models['Right_Healthy_knee'].boundaryConditions['BC-1'].suppress()
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.jobs['Job-1']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-1']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'DESKTOP-QCIN5NE', 'handle': 0, 'jobName': 'Job-1'})
+mdb.models['Right_Healthy_knee'].steps['Step-1'].setValues(initialInc=0.0001)
+mdb.models['Right_Healthy_knee'].steps['Step-1'].setValues(initialInc=1e-08, 
+    maxInc=10.0, maxNumInc=200, minInc=1e-09, timePeriod=10.0)
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'Process terminated by external request (SIGTERM or SIGINT received).', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(INTERRUPTED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis interrupted by external signal', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  Job-1.dat file for possible error messages if the file exists.', 
+    'jobName': 'Job-1'})
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.jobs['Job-1'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-1']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'DESKTOP-QCIN5NE', 'handle': 0, 'jobName': 'Job-1'})
+mdb.models['Right_Healthy_knee'].loads['Load-1'].setValues(cf3=20000000.0, 
+    distributionType=UNIFORM, field='')
+mdb.models['Right_Healthy_knee'].loads['Load-1'].setValues(cf2=0.0, 
+    distributionType=UNIFORM, field='')
+# Save by mofid on 2025_03_30-08.23.31; build 2023 2022_09_28-21.41.55 183150
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'MAXPS OR MAXPE DAMAGE CRITERION CANNOT BE USED WITH ELEMENT 1 INSTANCE KNEE_1-1-1. IT CAN BE USED ONLY WITH ENRICHED ELEMENTS', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'MAXPS OR MAXPE DAMAGE CRITERION CANNOT BE USED WITH ELEMENT 2 INSTANCE KNEE_1-1-1. IT CAN BE USED ONLY WITH ENRICHED ELEMENTS', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'MAXPS OR MAXPE DAMAGE CRITERION CANNOT BE USED WITH ELEMENT 3 INSTANCE KNEE_1-1-1. IT CAN BE USED ONLY WITH ENRICHED ELEMENTS', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'MAXPS OR MAXPE DAMAGE CRITERION CANNOT BE USED WITH ELEMENT 4 INSTANCE KNEE_1-1-1. IT CAN BE USED ONLY WITH ENRICHED ELEMENTS', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'MAXPS OR MAXPE DAMAGE CRITERION CANNOT BE USED WITH ELEMENT 5 INSTANCE KNEE_1-1-1. IT CAN BE USED ONLY WITH ENRICHED ELEMENTS', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': '5 WARNINGS HAVE BEEN ISSUED REGARDING MAXPS OR MAXPE DAMAGE CRITERION DEFINED IN NON-ENRICHED ELEMENTS. NO MORE WARNING MESSAGES WILL BE PRINTED.', 
+    'jobName': 'Job-1'})
+mdb.models['Right_Healthy_knee'].Material(name='polyethylene')
+mdb.models['Right_Healthy_knee'].materials['polyethylene'].Density(table=((
+    925.0, ), ))
+mdb.models['Right_Healthy_knee'].materials['polyethylene'].Elastic(table=((
+    470000000000.0, 0.4), ))
+mdb.models['Right_Healthy_knee'].materials['polyethylene'].MaxpsDamageInitiation(
+    table=((20000.0, ), ))
+mdb.models['Right_Healthy_knee'].materials['polyethylene'].maxpsDamageInitiation.DamageEvolution(
+    table=((0.01, ), ), type=DISPLACEMENT)
+mdb.models['Right_Healthy_knee'].materials['cobalt_chromium'].maxpeDamageInitiation.setValues(
+    table=((20000.0, ), ))
+# Save by mofid on 2025_03_30-08.28.56; build 2023 2022_09_28-21.41.55 183150
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.jobs['Job-1']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'An error occurred during a write access to <rank=0,arg_name=C:\\DirectoryName>Job-1.stt file. Check the disk space on your system.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ABORTED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase failed due to errors', 'jobName': 'Job-1'})
+# Save by mofid on 2025_03_30-08.30.50; build 2023 2022_09_28-21.41.55 183150
